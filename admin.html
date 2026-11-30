@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ผู้ดูแลระบบ · เปิด/ปิดลิงก์ Spelling Bee</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:16px/1.6 Prompt,system-ui,sans-serif;color:#fff6dc;
+background:radial-gradient(800px 400px at 50% 0%,rgba(255,205,80,.18),transparent 70%),linear-gradient(170deg,#1d1638,#2e1f55)}
+main{max-width:720px;margin:0 auto;padding:clamp(16px,4vw,36px)}
+h1{margin:0 0 4px;font-size:clamp(22px,5vw,30px);color:#ffd76a}.sub{margin:0 0 18px;opacity:.8}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,205,80,.28);border-radius:20px;padding:clamp(14px,3vw,22px);margin-bottom:16px}
+h2{margin:0 0 10px;font-size:18px;color:#ffd76a}
+input[type=password],input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,205,80,.4);background:rgba(0,0,0,.25);color:#fff;font:inherit}
+button{min-height:44px;padding:0 18px;border:0;border-radius:12px;font:600 15px Prompt,system-ui,sans-serif;cursor:pointer;margin:6px 6px 0 0}
+.b1{background:linear-gradient(180deg,#ffe58a,#ffc531 60%,#f5a300);color:#3b2200;box-shadow:0 3px 0 #8a5600}
+.b2{background:rgba(255,255,255,.12);color:#fff6dc;box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.b3{background:linear-gradient(180deg,#fca5a5,#ef4444);color:#fff;box-shadow:0 3px 0 #7f1d1d}
+.b4{background:linear-gradient(180deg,#bbf7d0,#4ade80);color:#14532d;box-shadow:0 3px 0 #166534}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 6px;text-align:center;border-bottom:1px solid rgba(255,255,255,.1)}
+th:first-child{text-align:left;font-size:18px}thead th{font-size:14px;opacity:.85;font-weight:500}
+.sw{position:relative;display:inline-block;width:64px;height:34px}.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;border-radius:34px;background:#3f8f55;transition:.2s;cursor:pointer}
+.sw span::before{content:"เปิด";position:absolute;left:6px;top:5px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw span::after{content:"เปิด";position:absolute;right:8px;top:5px;font-size:12px;font-weight:600;color:#eafff0}
+.sw input:checked+span{background:#b91c1c}.sw input:checked+span::before{transform:translateX(30px)}
+.sw input:checked+span::after{content:"ปิด";left:8px;right:auto;color:#ffe4e4}
+.sw span::before{content:""}
+.all{display:flex;align-items:center;gap:12px;margin:4px 0 12px;font-weight:600}
+.msg{margin-top:12px;min-height:26px;font-weight:600}.ok{color:#86efac}.err{color:#fca5a5}
+details{margin-top:10px;font-size:14px;opacity:.9}ol{padding-left:20px;margin:6px 0}a{color:#ffd76a}
+.note{font-size:13px;opacity:.75;margin-top:10px}
+</style></head><body><main>
+<h1>⚙️ ผู้ดูแลระบบ</h1><p class="sub">เปิด / ปิดลิงก์ชุดฝึกซ้อมและชุดแข่งขัน ทุกระดับชั้น</p>
+<section class="card" id="login"><h2>1) รหัสสิทธิ์ผู้ดูแล (GitHub token)</h2>
+<input type="password" id="tok" placeholder="วาง token ที่นี่ (github_pat_…)" autocomplete="off">
+<label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px"><input type="checkbox" id="remember" checked> จำไว้ในเครื่องนี้</label>
+<button class="b1" id="load">เข้าสู่ระบบ</button><button class="b2" id="forget">ลบ token ออกจากเครื่องนี้</button>
+<details><summary>วิธีสร้าง token (ทำครั้งเดียว)</summary><ol>
+<li>เข้าสู่ระบบ GitHub บัญชี <b>pratchayapiw</b> แล้วเปิด <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">สร้าง Fine-grained token</a></li>
+<li>Repository access เลือก <b>Only select repositories</b> → <b>spellingbeegetinvolved</b></li>
+<li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
+<li>กด Generate token แล้วคัดลอกมาวางในช่องด้านบน</li></ol>
+ผู้ที่ไม่มี token นี้เปิดหน้านี้ได้ แต่เปลี่ยนสถานะไม่ได้</details></section>
+<section class="card" id="panel" hidden><h2>2) สถานะลิงก์</h2>
+<div class="all"><label class="sw"><input type="checkbox" id="all"><span></span></label> ปิดทุกลิงก์ทั้งเว็บ (ทุกชั้น ทุกชุด)</div>
+<table><thead><tr><th>ชั้น</th><th>📚 ชุดฝึกซ้อม</th><th>🏆 ชุดแข่งขัน</th></tr></thead><tbody><tr><th>ม.1</th><td><label class="sw"><input type="checkbox" data-g="m1" data-m="practice"><span></span></label></td><td><label class="sw"><input type="checkbox" data-g="m1" data-m="compete"><span></span></label></td></tr><tr><th>ม.2</th><td><label class="sw"><input type="checkbox" data-g="m2" data-m="practice"><span></span></label></td><td><label class="sw"><input type="checkbox" data-g="m2" data-m="compete"><span></span></label></td></tr><tr><th>ม.3</th><td><label class="sw"><input type="checkbox" data-g="m3" data-m="practice"><span></span></label></td><td><label class="sw"><input type="checkbox" data-g="m3" data-m="compete"><span></span></label></td></tr><tr><th>ม.4</th><td><label class="sw"><input type="checkbox" data-g="m4" data-m="practice"><span></span></label></td><td><label class="sw"><input type="checkbox" data-g="m4" data-m="compete"><span></span></label></td></tr><tr><th>ม.5</th><td><label class="sw"><input type="checkbox" data-g="m5" data-m="practice"><span></span></label></td><td><label class="sw"><input type="checkbox" data-g="m5" data-m="compete"><span></span></label></td></tr><tr><th>ม.6</th><td><label class="sw"><input type="checkbox" data-g="m6" data-m="practice"><span></span></label></td><td><label class="sw"><input type="checkbox" data-g="m6" data-m="compete"><span></span></label></td></tr></tbody></table>
+<p style="margin:14px 0 6px">ข้อความที่จะแสดงเมื่อปิด (ไม่ใส่ก็ได้)</p><input type="text" id="msgtxt" placeholder="เช่น ปิดปรับปรุงระบบ เปิดอีกครั้งวันจันทร์">
+<div><button class="b1" id="save">💾 บันทึก</button><button class="b3" id="lockall">🔒 ปิดทั้งหมดทันที</button><button class="b4" id="openall">🔓 เปิดทั้งหมดทันที</button></div>
+<div class="msg" id="msg"></div>
+<p class="note">มีผลกับผู้ใช้ภายใน 1–2 นาทีหลังบันทึก หน้าที่เปิดค้างอยู่จะตรวจสถานะทุก 1 นาที</p></section>
+<p><a href="./">← กลับหน้าหลัก</a></p>
+</main><script>
+const API='https://api.github.com/repos/pratchayapiw/spellingbeegetinvolved/contents/lock.json',$=id=>document.getElementById(id);
+const G=["m1", "m2", "m3", "m4", "m5", "m6"];let SHA=null,TOK='';
+try{TOK=localStorage.getItem('bee-admin-token')||''}catch(e){}if(TOK)$('tok').value=TOK;
+const say=(t,c)=>{$('msg').className='msg '+(c||'');$('msg').textContent=t};
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,''))));
+const H=()=>({'Authorization':'Bearer '+TOK,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
+function show(L){L.grades=L.grades||{};$('all').checked=!!L.all;$('msgtxt').value=L.msg||'';
+ document.querySelectorAll('tbody input').forEach(i=>i.checked=!!(L.grades[i.dataset.g]||{})[i.dataset.m]);}
+function collect(){const L={all:$('all').checked,msg:$('msgtxt').value.trim(),grades:{}};G.forEach(g=>L.grades[g]={practice:false,compete:false});
+ document.querySelectorAll('tbody input').forEach(i=>L.grades[i.dataset.g][i.dataset.m]=i.checked);return L}
+async function load(){TOK=$('tok').value.trim();if(!TOK){alert('กรุณาวาง token');return}
+ $('load').disabled=true;try{const r=await fetch(API+'?ref=main&t='+Date.now(),{headers:H(),cache:'no-store'});
+ if(r.status===401||r.status===403)throw new Error('token ไม่ถูกต้องหรือไม่มีสิทธิ์แก้ไขไฟล์ (ต้องเป็น Contents: Read and write)');
+ if(!r.ok)throw new Error('โหลดสถานะไม่สำเร็จ ('+r.status+')');const j=await r.json();SHA=j.sha;show(JSON.parse(b64d(j.content)));
+ try{$('remember').checked?localStorage.setItem('bee-admin-token',TOK):localStorage.removeItem('bee-admin-token')}catch(e){}
+ $('panel').hidden=false;say('');}catch(e){alert(e.message)}finally{$('load').disabled=false}}
+async function save(L){say('กำลังบันทึก…');try{
+ const r=await fetch(API,{method:'PUT',headers:H(),body:JSON.stringify({message:'Admin lock: '+(L.all?'ALL LOCKED':G.map(g=>g+(L.grades[g].practice?'P':'')+(L.grades[g].compete?'C':'')).join(' ')),content:b64e(JSON.stringify(L,null,1)),sha:SHA,branch:'main'})});
+ if(r.status===409||r.status===422){await load();throw new Error('สถานะถูกเปลี่ยนจากที่อื่น โหลดใหม่แล้ว กรุณากดบันทึกอีกครั้ง')}
+ if(!r.ok)throw new Error('บันทึกไม่สำเร็จ ('+r.status+')');const j=await r.json();SHA=j.content.sha;show(L);
+ say('✓ บันทึกแล้ว · มีผลภายใน 1–2 นาที','ok')}catch(e){say(e.message,'err')}}
+$('load').onclick=load;$('forget').onclick=()=>{try{localStorage.removeItem('bee-admin-token')}catch(e){}$('tok').value='';TOK='';$('panel').hidden=true};
+$('save').onclick=()=>save(collect());
+$('lockall').onclick=()=>{const L=collect();L.all=true;save(L)};
+$('openall').onclick=()=>{const L=collect();L.all=false;G.forEach(g=>L.grades[g]={practice:false,compete:false});save(L)};
+if(TOK)load();
+</script></body></html>

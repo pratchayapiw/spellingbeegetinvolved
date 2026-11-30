@@ -106,7 +106,7 @@ body.compete .word{color:#ffd76a}
 .word.hide{color:var(--soft);font:400 clamp(15px,1.7vw,19px) Prompt,sans-serif}
 
 /* ---------- honeycomb board ---------- */
-.board{--w:clamp(52px,6.6vw,92px);--g:6px;display:grid;justify-content:center;padding-bottom:calc(var(--w)*.2)}
+.board{--w:clamp(64px,7.4vw,116px);--g:6px;display:grid;justify-content:center;padding-bottom:calc(var(--w)*.2)}
 .row{display:flex;gap:var(--g)}
 .row + .row{margin-top:calc(var(--w) * -0.2887 + var(--g) * .6)}
 .row.odd{margin-left:calc(var(--w) / 2 + var(--g) / 2)}
@@ -120,7 +120,9 @@ body.compete .hex{background:linear-gradient(165deg,#3c2d6b 0%,#2b2050 60%,#2219
 body.compete .hex::before{opacity:.12}
 .hex b{position:relative;font:700 clamp(18px,2.2vw,30px)/1 Fredoka,Prompt,sans-serif;color:#7a4a12}
 body.compete .hex b{color:#ffe6a0}
-.hex i{position:relative;font:500 11px/1.1 Fredoka,Prompt,sans-serif;font-style:normal;color:#7a4a12;white-space:nowrap;margin-top:2px}
+.board.rev .hex b{font-size:calc(var(--w) * .2)}
+@media (min-width:621px) and (max-width:1100px){.board{--w:clamp(72px,11.5vw,116px)}}
+.hex i{position:relative;font:600 calc(var(--w) * .26)/1.1 Fredoka,Prompt,sans-serif;letter-spacing:-.01em;font-style:normal;color:#7a4a12;white-space:nowrap;margin-top:2px}
 body.compete .hex i{color:#ffe6a0}
 .cell.done .hex{background:linear-gradient(165deg,#ffe58a 0%,#ffc531 55%,#f2a300 100%)}
 .cell.done .hex b{color:#6b3d05}
@@ -161,6 +163,7 @@ kbd{font:600 13px Fredoka,Prompt,sans-serif;padding:1px 7px;border-radius:6px;ba
 .lock{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:20px;
   background:radial-gradient(700px 400px at 50% 0%,rgba(255,205,80,.25),transparent 70%),linear-gradient(170deg,#1d1638,#2e1f55)}
 .lock[hidden]{display:none}
+.alock{z-index:12}
 .lockcard{width:min(440px,100%);text-align:center;padding:28px 26px 26px;border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,205,80,.3);box-shadow:0 30px 60px rgba(0,0,0,.45);color:#fff6dc}
 .lockcard .bigbee{width:150px;height:150px;margin:-90px auto 4px}
 .lockcard h2{margin:6px 0 2px;font:700 28px/1.2 Fredoka,Prompt,sans-serif;color:#ffd76a}
@@ -189,7 +192,7 @@ kbd{font:600 13px Fredoka,Prompt,sans-serif;padding:1px 7px;border-radius:6px;ba
 @keyframes fly{0%{transform:translate(-10vw,70vh) rotate(8deg)}25%{transform:translate(30vw,52vh) rotate(-6deg)}50%{transform:translate(65vw,78vh) rotate(6deg)}75%{transform:translate(95vw,48vh) rotate(-8deg)}100%{transform:translate(112vw,66vh) rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:980px){.stage{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:620px){.left{flex-direction:column;align-items:stretch}.timer{margin:0 auto}.board{--w:clamp(46px,15vw,72px)}.row.odd{margin-left:calc(var(--w)/2)}.brand .mini{width:48px;height:48px}}
+@media (max-width:620px){.left{flex-direction:column;align-items:stretch}.timer{margin:0 auto}.board{--w:clamp(56px,calc((100vw - 36px) / 4.6),100px)}.row.odd{margin-left:calc(var(--w)/2)}.brand .mini{width:48px;height:48px}}
 
 .hero{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,34px);align-items:center;padding:clamp(20px,4vw,48px) max(4vw,16px) 8px;max-width:1220px;margin:0 auto}
 .hero .big{width:clamp(130px,17vw,210px);aspect-ratio:1}

@@ -169,6 +169,7 @@ kbd{font:600 13px Fredoka,Prompt,sans-serif;padding:1px 7px;border-radius:6px;ba
 .lock{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:20px;
   background:radial-gradient(700px 400px at 50% 0%,rgba(255,205,80,.25),transparent 70%),linear-gradient(170deg,#1d1638,#2e1f55)}
 .lock[hidden]{display:none}
+.alock{z-index:12}
 .lockcard{width:min(440px,100%);text-align:center;padding:28px 26px 26px;border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,205,80,.3);box-shadow:0 30px 60px rgba(0,0,0,.45);color:#fff6dc}
 .lockcard .bigbee{width:150px;height:150px;margin:-90px auto 4px}
 .lockcard h2{margin:6px 0 2px;font:700 28px/1.2 Fredoka,Prompt,sans-serif;color:#ffd76a}
@@ -268,6 +269,7 @@ kbd{font:600 13px Fredoka,Prompt,sans-serif;padding:1px 7px;border-radius:6px;ba
 <button class="btn main" type="submit">เข้าสู่การแข่งขัน</button><div class="err" id="lockerr" aria-live="polite"></div></form></div></div>
 <div class="toast" id="toast" role="status"></div>
 <audio id="au" preload="auto"></audio>
+<div class="lock alock" id="alock" hidden><div class="lockcard"><div style="font-size:64px;line-height:1">🔒</div><h2>ปิดใช้งานชั่วคราว</h2><p id="alockmsg" style="margin:8px 0 0;line-height:1.6">ผู้ดูแลระบบปิดการใช้งานหน้านี้ชั่วคราว<br>กรุณาติดต่อครูผู้สอน</p></div></div>
 
 <script>
 {
@@ -568,6 +570,19 @@ if (MODE === 'compete') {
   if (pw0 && expAt() > Date.now()) unlock(pw0, true);
   else { sdel(PK); sdel(EK); $('pw').focus(); }
 } else start();
+
+/* ---------- admin lock (lock.json on the site) ---------- */
+const LOCKURL = '../../lock.json', GKEY = KP.split('-')[1];
+async function checkAdminLock() {
+  if (!LOCKURL) return;
+  try {
+    const r = await fetch(LOCKURL + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return;
+    const L = await r.json(), g = (L.grades || {})[GKEY] || {}, on = !!(L.all || g[MODE]), el = $('alock');
+    if (on) { if (el.hidden) { try { pausePlayer(); } catch (e) {} } el.hidden = false; if (L.msg) $('alockmsg').textContent = L.msg; }
+    else el.hidden = true;
+  } catch (e) {}
+}
+checkAdminLock(); setInterval(checkAdminLock, 60000);
 }
 </script>
 </body>

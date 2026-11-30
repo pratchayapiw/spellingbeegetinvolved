@@ -1,0 +1,30 @@
+{
+ "all": false,
+ "msg": "",
+ "grades": {
+  "m1": {
+   "practice": false,
+   "compete": false
+  },
+  "m2": {
+   "practice": false,
+   "compete": false
+  },
+  "m3": {
+   "practice": false,
+   "compete": false
+  },
+  "m4": {
+   "practice": false,
+   "compete": false
+  },
+  "m5": {
+   "practice": false,
+   "compete": false
+  },
+  "m6": {
+   "practice": false,
+   "compete": false
+  }
+ }
+}
