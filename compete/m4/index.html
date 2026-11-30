@@ -126,9 +126,9 @@ body.compete .hex{background:linear-gradient(165deg,#3c2d6b 0%,#2b2050 60%,#2219
 body.compete .hex::before{opacity:.12}
 .hex b{position:relative;font:700 clamp(18px,2.2vw,30px)/1 Fredoka,Prompt,sans-serif;color:#7a4a12}
 body.compete .hex b{color:#ffe6a0}
-.board.rev .hex b{font-size:calc(var(--w) * .21)}
+.board.rev .hex b{font-size:calc(var(--w) * .2)}
 @media (min-width:621px) and (max-width:1100px){.board{--w:clamp(72px,11.5vw,116px)}}
-.hex i{position:relative;font:600 calc(var(--w) * .23)/1.1 Fredoka,Prompt,sans-serif;letter-spacing:-.01em;font-style:normal;color:#7a4a12;white-space:nowrap;margin-top:2px}
+.hex i{position:relative;font:600 calc(var(--w) * .26)/1.1 Fredoka,Prompt,sans-serif;letter-spacing:-.01em;font-style:normal;color:#7a4a12;white-space:nowrap;margin-top:2px}
 body.compete .hex i{color:#ffe6a0}
 .cell.done .hex{background:linear-gradient(165deg,#ffe58a 0%,#ffc531 55%,#f2a300 100%)}
 .cell.done .hex b{color:#6b3d05}
@@ -358,7 +358,13 @@ function fitOne(el, maxW, minPx) {
   el.style.fontSize = ''; let fs = parseFloat(getComputedStyle(el).fontSize);
   while (el.scrollWidth > maxW && fs > minPx) { fs -= 1; el.style.fontSize = fs + 'px'; }
 }
-function fitTiles() { board.querySelectorAll('.hex i').forEach(i => fitOne(i, i.closest('.cell').clientWidth * 0.94, 9)); }
+function sizeBoard() {
+  const c = colsNow || COLS(), g = 6, avail = board.clientWidth || board.parentElement.clientWidth;
+  const byW = (avail - (c - 1) * g - g / 2) / (c + 0.5), rows = Math.ceil(20 / c);
+  const byH = (innerHeight * (innerWidth > 980 ? 0.62 : 0.9)) / (rows * 0.92 + 0.3);
+  board.style.setProperty('--w', Math.max(56, Math.min(byW, byH, 150)).toFixed(1) + 'px');
+}
+function fitTiles() { sizeBoard(); board.querySelectorAll('.hex i').forEach(i => fitOne(i, i.closest('.cell').clientWidth * 0.95, 9)); }
 const COLS = () => innerWidth <= 620 ? 4 : 5; let colsNow = 0;
 function fitWord() { const w = $('word'); w.style.fontSize = ''; let fs = parseFloat(getComputedStyle(w).fontSize); while (w.scrollWidth > w.clientWidth + 1 && fs > 14) { fs -= 1; w.style.fontSize = fs + 'px'; } }
 addEventListener('resize', () => { if (DATA && COLS() !== colsNow) { buildBoard(); lastKey = ''; } fitTiles(); fitWord(); });
