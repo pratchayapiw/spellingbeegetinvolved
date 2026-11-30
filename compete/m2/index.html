@@ -112,7 +112,7 @@ body.compete .word{color:#ffd76a}
 .word.hide{color:var(--soft);font:400 clamp(15px,1.7vw,19px) Prompt,sans-serif}
 
 /* ---------- honeycomb board ---------- */
-.board{--w:clamp(52px,6.6vw,92px);--g:6px;display:grid;justify-content:center;padding-bottom:calc(var(--w)*.2)}
+.board{--w:clamp(64px,7.4vw,116px);--g:6px;display:grid;justify-content:center;padding-bottom:calc(var(--w)*.2)}
 .row{display:flex;gap:var(--g)}
 .row + .row{margin-top:calc(var(--w) * -0.2887 + var(--g) * .6)}
 .row.odd{margin-left:calc(var(--w) / 2 + var(--g) / 2)}
@@ -126,7 +126,9 @@ body.compete .hex{background:linear-gradient(165deg,#3c2d6b 0%,#2b2050 60%,#2219
 body.compete .hex::before{opacity:.12}
 .hex b{position:relative;font:700 clamp(18px,2.2vw,30px)/1 Fredoka,Prompt,sans-serif;color:#7a4a12}
 body.compete .hex b{color:#ffe6a0}
-.hex i{position:relative;font:500 11px/1.1 Fredoka,Prompt,sans-serif;font-style:normal;color:#7a4a12;white-space:nowrap;margin-top:2px}
+.board.rev .hex b{font-size:calc(var(--w) * .21)}
+@media (min-width:621px) and (max-width:1100px){.board{--w:clamp(72px,11.5vw,116px)}}
+.hex i{position:relative;font:600 calc(var(--w) * .23)/1.1 Fredoka,Prompt,sans-serif;letter-spacing:-.01em;font-style:normal;color:#7a4a12;white-space:nowrap;margin-top:2px}
 body.compete .hex i{color:#ffe6a0}
 .cell.done .hex{background:linear-gradient(165deg,#ffe58a 0%,#ffc531 55%,#f2a300 100%)}
 .cell.done .hex b{color:#6b3d05}
@@ -195,7 +197,7 @@ kbd{font:600 13px Fredoka,Prompt,sans-serif;padding:1px 7px;border-radius:6px;ba
 @keyframes fly{0%{transform:translate(-10vw,70vh) rotate(8deg)}25%{transform:translate(30vw,52vh) rotate(-6deg)}50%{transform:translate(65vw,78vh) rotate(6deg)}75%{transform:translate(95vw,48vh) rotate(-8deg)}100%{transform:translate(112vw,66vh) rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:980px){.stage{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:620px){.left{flex-direction:column;align-items:stretch}.timer{margin:0 auto}.board{--w:clamp(46px,15vw,72px)}.row.odd{margin-left:calc(var(--w)/2)}.brand .mini{width:48px;height:48px}}
+@media (max-width:620px){.left{flex-direction:column;align-items:stretch}.timer{margin:0 auto}.board{--w:clamp(56px,calc((100vw - 36px) / 4.6),100px)}.row.odd{margin-left:calc(var(--w)/2)}.brand .mini{width:48px;height:48px}}
 </style>
 </head>
 <body class="compete">
@@ -356,16 +358,17 @@ function fitOne(el, maxW, minPx) {
   el.style.fontSize = ''; let fs = parseFloat(getComputedStyle(el).fontSize);
   while (el.scrollWidth > maxW && fs > minPx) { fs -= 1; el.style.fontSize = fs + 'px'; }
 }
-function fitTiles() { board.querySelectorAll('.hex i').forEach(i => fitOne(i, i.closest('.cell').clientWidth * 0.82, 7)); }
+function fitTiles() { board.querySelectorAll('.hex i').forEach(i => fitOne(i, i.closest('.cell').clientWidth * 0.94, 9)); }
+const COLS = () => innerWidth <= 620 ? 4 : 5; let colsNow = 0;
 function fitWord() { const w = $('word'); w.style.fontSize = ''; let fs = parseFloat(getComputedStyle(w).fontSize); while (w.scrollWidth > w.clientWidth + 1 && fs > 14) { fs -= 1; w.style.fontSize = fs + 'px'; } }
-addEventListener('resize', () => { fitTiles(); fitWord(); });
+addEventListener('resize', () => { if (DATA && COLS() !== colsNow) { buildBoard(); lastKey = ''; } fitTiles(); fitWord(); });
 function buildBoard() {
-  const w = W(); let html = '', row = [];
+  const w = W(); let html = '', row = []; colsNow = COLS();
   w.forEach((x, i) => {
     row.push(`<button class="cell" data-i="${i}" aria-label="ข้อ ${i + 1}"><span class="hex"><b>${i + 1}</b>${reveal ? `<i>${x}</i>` : ''}</span></button>`);
-    if (row.length === 5 || i === w.length - 1) { const r = html.split('class="row').length - 1; html += `<div class="row${r % 2 ? ' odd' : ''}">${row.join('')}</div>`; row = []; }
+    if (row.length === colsNow || i === w.length - 1) { const r = html.split('class="row').length - 1; html += `<div class="row${r % 2 ? ' odd' : ''}">${row.join('')}</div>`; row = []; }
   });
-  board.innerHTML = html; fitTiles();
+  board.innerHTML = html; board.classList.toggle('rev', reveal); fitTiles();
 }
 function where(t) {
   const d = DATA.T[key()]; if (!d) return { i: -1, phase: 'ready' };
